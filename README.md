@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/e59119c0-899a-4abd-81a0-8d8e94811664
 - **Resume support.** Rust records progress for each range. Before resuming, it checks the saved state, the local file, and the server’s file identifier so bytes from different revisions stay separate.
 - **Single-stream transfers.** When a host serves the whole file in one response, the engine can use HTTP/3 over QUIC if the HTTPS origin advertises it. HTTP/1.1 is available when QUIC cannot be used.
 
-In the included Linux loopback test, the Rust engine downloaded a **48 MiB file at 8.32 MB/s across 12 sockets**. The test server paced each response at 1.1 MB/s, and the test compared the finished file byte for byte with the source. This measures parallel transfers on a local host. [Test fixture](engine/android-direct/tests/NativeDownloadCheck.java)
+In a Linux loopback test, the Rust engine downloaded a **48 MiB file at 8.32 MB/s across 12 sockets**. The test server paced each response at 1.1 MB/s, and the test compared the finished file byte for byte with the source. This measures parallel transfers on a local host.
 
 ## Install
 
@@ -30,19 +30,6 @@ The APK declares Android 7.0 (API 24) as its minimum and includes ARM64 and ARMv
 
 ```text
 8b9d7b3bb1313b9dec183419deb3567188a3052602638d28141e2bf5e906ac45
-```
-
-## Source
-
-The Rust implementation handles range requests, file writes, checkpoints, and rate limits. [HTTP downloader](engine/src/http_download.rs) · [HTTP/3 negotiation](engine/src/web_quic.rs)
-
-The Android bridge selects eligible downloads and reports progress to 1DM+. The packaging script applies the integration to a fingerprinted 1DM+ 18.2 base APK. [Android bridge](engine/android-direct/) · [APK packaging script](engine/android-direct/patch_apk.py)
-
-To build the native library for a Linux development host, run the following from this repository with Rustup installed. Cargo uses the toolchain pinned in the workspace.
-
-```sh
-cd engine
-RUSTFLAGS="--cfg reqwest_unstable" cargo build --locked --release -p direct-download-android --features http3
 ```
 
 ## Demo credits
