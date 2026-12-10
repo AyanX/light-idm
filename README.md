@@ -4,9 +4,11 @@ Light IDM is a custom build of **1DM+ 18.2 for Android** with a Rust engine for 
 
 The creator reports **up to 5× the previous download speed** with this version. Parallel requests help when one connection leaves bandwidth unused. The result for a particular file depends on the host, your connection, and any speed limit set in the app.
 
-**[Download the signed Android APK](https://github.com/AyanX/light-idm/releases/download/v18.2-rust.1/light-idm-18.2-rust.apk)** · [Watch the 20-second narrated demo](brag.mp4)
+**[Download the signed Android APK](https://github.com/AyanX/light-idm/releases/download/v18.2-rust.1/light-idm-18.2-rust.apk)**
 
-[![Play the Light IDM demo showing a sample video moving through the download queue](brag-output/brag.jpg)](brag.mp4)
+## Watch the 20-second demo
+
+https://github.com/user-attachments/assets/e59119c0-899a-4abd-81a0-8d8e94811664
 
 ## How it downloads large files
 
